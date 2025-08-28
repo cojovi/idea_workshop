@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idea Tinkerer's Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'pine-green': '#2C6E69',
+              'sea-teal': '#3EA69B',
+              'workbench-wood': '#B87A3A',
+              'wall-brown': '#6B4E3E',
+              'lamp-glow': '#FFDC6A',
+              'spark-orange': '#FF9A3C',
+              'sunset-pink': '#F06AA0',
+              'sunset-orange': '#FF7E47',
+              'shadow-blue': '#1E2E3A',
+              'accent-lime': '#8BE04E',
+            },
+            animation: {
+              'spin-slow': 'spin 3s linear infinite',
+              'pulse-bright': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            boxShadow: {
+              'glow-lime': '0 0 15px theme("colors.accent-lime"), 0 0 5px theme("colors.accent-lime")',
+              'glow-teal': '0 0 15px theme("colors.sea-teal"), 0 0 5px theme("colors.sea-teal")',
+              'glow-pink': '0 0 20px theme("colors.sunset-pink"), 0 0 8px theme("colors.sunset-pink")',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Kalam', cursive;
+        /* A more complex background to create a workshop wall vibe */
+        background-color: #4a3a32; /* A base similar to wall-brown */
+        background-image:
+          radial-gradient(circle at 10% 10%, #ffdc6a44 0%, transparent 40%), /* Lamp glow */
+          linear-gradient(rgba(147, 197, 253, 0.08) 1px, transparent 1px),
+          linear-gradient(to right, rgba(147, 197, 253, 0.08) 1px, transparent 1px),
+          radial-gradient(circle at 80% 90%, #8be04e33 0%, transparent 30%); /* Green glow spill */
+        background-size: 100% 100%, 2rem 2rem, 2rem 2rem, 100% 100%;
+      }
+      .font-mono {
+        font-family: 'Source Code Pro', monospace;
+      }
+      /* Class to make an element look like it's taped to the screen */
+      .taped-on {
+        position: relative;
+        transform: rotate(-1deg);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      }
+      .taped-on::before, .taped-on::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 30px;
+        background-color: rgba(255, 220, 106, 0.4);
+        border-left: 1px solid rgba(255, 220, 106, 0.6);
+        border-right: 1px solid rgba(255, 220, 106, 0.6);
+        transform: rotate(-45deg);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        backdrop-filter: blur(2px);
+      }
+      .taped-on::before {
+        top: -15px;
+        left: -30px;
+      }
+      .taped-on::after {
+        bottom: -15px;
+        right: -30px;
+        transform: rotate(-35deg);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

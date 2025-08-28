@@ -1,0 +1,7 @@
+{
+  "name": "Idea Tinkerer's Workshop",
+  "description": "A fun, garage-themed web app to turn your raw app ideas into detailed, structured technical build plans using AI. Supports voice-to-text input for easy brainstorming.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
